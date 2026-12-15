@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-import Nav from "./components/Nav";
-import DeferredClientFeatures from "./components/DeferredClientFeatures";
+import ChatLoader from "./components/ChatLoader";
 import HelpWidget from "./components/HelpWidget";
 
 const BASE_URL = "https://www.umar.website";
@@ -279,9 +278,8 @@ export default function RootLayout({
       <body
         className={`${quicksand.variable} ${geist.variable} ${geistMono.variable} font-sans antialiased bg-[#030014] text-white min-h-screen`}
       >
-        <Nav />
         {children}
-        <DeferredClientFeatures />
+        <ChatLoader />
         <HelpWidget />
       </body>
     </html>

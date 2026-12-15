@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
 const BackgroundEffects = dynamic(() => import("./BackgroundEffects"), { ssr: false });
-const ChatBot = dynamic(() => import("../chatbot/ChatBot"), { ssr: false });
 const ScrollController = dynamic(() => import("./ScrollController"), { ssr: false });
 const ScrollProgress = dynamic(() => import("./ScrollProgress"), { ssr: false });
 const UISound = dynamic(() => import("./UISound"), { ssr: false });
@@ -44,7 +43,6 @@ export default function DeferredClientFeatures() {
       <ScrollController />
       <UISound />
       <InteractiveToast />
-      <ChatBot />
     </>
   );
 }

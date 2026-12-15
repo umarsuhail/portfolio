@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import DeferredClientFeatures from "../components/DeferredClientFeatures";
+import Nav from "../components/Nav";
 
 export const metadata: Metadata = {
   title: "Free Resume Builder",
@@ -25,5 +27,11 @@ export default function ResumeBuilderLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <Nav />
+      {children}
+      <DeferredClientFeatures />
+    </>
+  );
 }
