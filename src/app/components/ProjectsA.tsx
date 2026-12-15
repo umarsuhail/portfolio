@@ -168,7 +168,7 @@ export default function ProjectsA() {
         <>
           <div className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-[#C8A84B]/15 blur-3xl" />
           <div className="pointer-events-none absolute bottom-0 -right-20 h-96 w-96 rounded-full bg-[#475569]/12 blur-3xl" />
-          <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-64 w-[40rem] rounded-full bg-[#C8A84B]/8 blur-3xl" />
+          <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 h-64 w-160 rounded-full bg-[#C8A84B]/8 blur-3xl" />
         </>
       )}
       <div className="section-container relative z-10">
@@ -190,8 +190,8 @@ export default function ProjectsA() {
               onClick={() => setActiveCategory(category)}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 ring-1 ${
                 activeCategory === category
-                  ? "bg-gradient-to-br from-[#C8A84B] to-[#8A6A1A] text-white ring-transparent shadow-md shadow-[#8A6A1A]/25"
-                  : "bg-white text-slate-500 ring-slate-900/[0.08] hover:text-[#8A6A1A] hover:ring-[#C8A84B]/40"
+                  ? "bg-linear-to-br from-[#C8A84B] to-[#8A6A1A] text-white ring-transparent shadow-md shadow-[#8A6A1A]/25"
+                  : "bg-white text-slate-500 ring-slate-900/8 hover:text-[#8A6A1A] hover:ring-[#C8A84B]/40"
               }`}
             >
               {category}
@@ -204,12 +204,12 @@ export default function ProjectsA() {
               <div key={project.title} className="group h-full">
                 <div className="relative h-full flex flex-col rounded-2xl bg-white overflow-hidden border border-slate-900/[0.07] shadow-[0_1px_3px_rgba(15,23,42,0.06),0_10px_30px_rgba(15,23,42,0.05)] transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_24px_50px_rgba(15,23,42,0.13)] group-hover:border-[#C8A84B]/45">
                   {/* gold top accent */}
-                  <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#C8A84B] via-[#E6CE7B] to-[#8A6A1A] opacity-60 group-hover:opacity-100 transition-opacity duration-300" />
+                  <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#C8A84B] via-[#E6CE7B] to-[#8A6A1A] opacity-60 group-hover:opacity-100 transition-opacity duration-300" />
 
                   <div className="p-6 flex-1 flex flex-col">
                     <div className="flex items-start justify-between gap-4 mb-4">
                       <div className="flex items-start gap-3 min-w-0">
-                        <span className="shrink-0 grid place-items-center h-12 w-12 rounded-xl bg-gradient-to-br from-[#C8A84B] to-[#8A6A1A] shadow-md shadow-[#8A6A1A]/25 transition-transform duration-300 group-hover:scale-105">
+                        <span className="shrink-0 grid place-items-center h-12 w-12 rounded-xl bg-linear-to-br from-[#C8A84B] to-[#8A6A1A] shadow-md shadow-[#8A6A1A]/25 transition-transform duration-300 group-hover:scale-105">
                           <Icon icon={project.icon} className="text-2xl text-white" />
                         </span>
                         <div className="min-w-0">
@@ -237,7 +237,7 @@ export default function ProjectsA() {
                       {project.results.map((result) => (
                         <div
                           key={result.label}
-                          className="text-center rounded-xl bg-slate-50 border border-slate-900/[0.05] p-3"
+                          className="text-center rounded-xl bg-slate-50 border border-slate-900/5 p-3"
                         >
                           <p className="text-lg font-bold text-slate-900">
                             {result.metric}
@@ -257,7 +257,7 @@ export default function ProjectsA() {
                       }}
                     >
                       <div className="overflow-hidden">
-                        <div className="mb-5 rounded-xl bg-slate-50 border border-slate-900/[0.05] p-4">
+                        <div className="mb-5 rounded-xl bg-slate-50 border border-slate-900/5 p-4">
                           <h4 className="text-sm font-semibold text-slate-900 mb-3">
                             Key Contributions
                           </h4>
@@ -297,7 +297,7 @@ export default function ProjectsA() {
                           expandedProject === project.title ? null : project.title
                         )
                       }
-                      className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-slate-50 ring-1 ring-slate-900/[0.06] text-slate-600 hover:text-[#8A6A1A] hover:bg-[#C8A84B]/10 hover:ring-[#C8A84B]/30 text-sm font-semibold transition-all duration-300"
+                      className="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg bg-slate-50 ring-1 ring-slate-900/6 text-slate-600 hover:text-[#8A6A1A] hover:bg-[#C8A84B]/10 hover:ring-[#C8A84B]/30 text-sm font-semibold transition-all duration-300"
                     >
                       {expandedProject === project.title ? (
                         <>

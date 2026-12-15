@@ -119,7 +119,7 @@ export default function Card() {
               <a
                 href="#contact"
                 data-hover-sound
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white landing-btn-primary transition-transform duration-150 hover:-translate-y-[3px] hover:scale-[1.04] active:scale-[0.97]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm text-white landing-btn-primary transition-transform duration-150 hover:translate-y-[-3px] hover:scale-[1.04] active:scale-[0.97]"
                 style={{
                   background: `linear-gradient(135deg, ${GOLD_DEEP} 0%, ${GOLD_DARK} 100%)`,
                   boxShadow: `0 4px 14px rgba(138,106,26,0.35), 0 1px 3px rgba(138,106,26,0.2)`,
@@ -133,7 +133,7 @@ export default function Card() {
               <a
                 href="#projects"
                 data-hover-sound
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm landing-btn-secondary transition-transform duration-150 hover:-translate-y-[3px] hover:scale-[1.04] active:scale-[0.97]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm landing-btn-secondary transition-transform duration-150 hover:translate-y-[-3px] hover:scale-[1.04] active:scale-[0.97]"
                 style={{
                   color: TEXT_1,
                   background: CARD_BG,

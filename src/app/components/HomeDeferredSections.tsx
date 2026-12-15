@@ -17,7 +17,7 @@ function SectionSkeleton({ minHeight = 360 }: { minHeight?: number }) {
       className="home-section-skeleton relative overflow-hidden"
       style={{ "--section-skeleton-height": `${minHeight}px` } as React.CSSProperties}
     >
-      <div className="absolute inset-x-4 top-10 h-px bg-gradient-to-r from-transparent via-spidey-red/40 to-transparent" />
+      <div className="absolute inset-x-4 top-10 h-px bg-linear-to-r from-transparent via-spidey-red/40 to-transparent" />
       <div className="absolute left-1/2 top-10 h-1.5 w-20 -translate-x-1/2 rounded-full bg-spidey-red/70 shadow-[0_0_14px_rgba(230,36,41,0.65)]" />
     </div>
   );

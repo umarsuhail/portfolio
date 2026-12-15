@@ -75,7 +75,7 @@ export default function Home() {
       >
         {/* Spider-Man grunge background + web overlay */}
         <div className="spidey-bg" aria-hidden />
-        <div className="spidey-web fixed inset-0 -z-[2] opacity-50" aria-hidden />
+        <div className="spidey-web fixed inset-0 z-[-2] opacity-50" aria-hidden />
         <div
           className="spidey-progress fixed top-0 left-0 right-0 h-1 z-50 origin-left scale-x-0"
           aria-hidden

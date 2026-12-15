@@ -152,7 +152,7 @@ export default function AboutPage() {
     <main className="relative pt-20 overflow-hidden text-spidey-silk">
       {/* Spider-Man grunge background + web overlay */}
       <div className="spidey-bg" aria-hidden />
-      <div className="spidey-web fixed inset-0 -z-[2] opacity-60" aria-hidden />
+      <div className="spidey-web fixed inset-0 z-[-2] opacity-60" aria-hidden />
 
       {/* Scroll progress bar */}
       <ScrollProgress />
@@ -188,7 +188,7 @@ export default function AboutPage() {
               </p>
 
               <div className="flex flex-wrap gap-4">
-                <a href="#contact" className="btn-primary !from-spidey-red !to-spidey-crimson !shadow-spidey-red/30">
+                <a href="#contact" className="btn-primary from-spidey-red! to-spidey-crimson! shadow-spidey-red/30!">
                   <Icon icon="solar:chat-round-dots-bold" />
                   Let&apos;s Connect
                 </a>
@@ -196,7 +196,7 @@ export default function AboutPage() {
                   href={resumeHref}
                   target={isResumeConfigured ? "_blank" : undefined}
                   rel={isResumeConfigured ? "noopener noreferrer" : undefined}
-                  className="btn-secondary !border-spidey-blue/40"
+                  className="btn-secondary border-spidey-blue/40!"
                 >
                   <Icon icon="solar:document-bold" />
                   {isResumeConfigured ? "Download CV" : "Request CV"}
@@ -209,12 +209,12 @@ export default function AboutPage() {
                 <img
                   src={galleryImages[activeImageIndex]}
                   alt={`Umar Suhail photo ${activeImageIndex + 1}`}
-                  className="aspect-[4/5] w-full object-cover"
+                  className="aspect-4/5 w-full object-cover"
                 />
                 <button
                   type="button"
                   onClick={showPreviousImage}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2.5 text-white transition-colors hover:bg-spidey-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2.5 text-white transition-colors hover:bg-spidey-red focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   aria-label="Show previous photo"
                   title="Previous photo"
                 >
@@ -223,7 +223,7 @@ export default function AboutPage() {
                 <button
                   type="button"
                   onClick={showNextImage}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2.5 text-white transition-colors hover:bg-spidey-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/65 p-2.5 text-white transition-colors hover:bg-spidey-red focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   aria-label="Show next photo"
                   title="Next photo"
                 >
@@ -239,7 +239,7 @@ export default function AboutPage() {
       </section>
 
       {/* ───────────────── Personal Details ───────────────── */}
-      <section className="section-padding bg-black/20 backdrop-blur-sm border-y border-spidey-red/15">
+      <section className="section-padding bg-black/20 backdrop-blur-xs border-y border-spidey-red/15">
         <div className="section-container">
           <SectionHeading badge="Who I Am">
             Personal <span className="spidey-text">Details</span>
@@ -249,14 +249,14 @@ export default function AboutPage() {
             {personalDetails.map((detail, index) => {
               const Inner = (
                 <div className="spidey-card rounded-2xl p-5 h-full flex items-start gap-4">
-                  <div className="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-spidey-red to-spidey-crimson flex items-center justify-center">
+                  <div className="shrink-0 w-11 h-11 rounded-xl bg-linear-to-br from-spidey-red to-spidey-crimson flex items-center justify-center">
                     <Icon icon={detail.icon} className="text-xl text-spidey-silk" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs uppercase tracking-wider text-spidey-silk/50 mb-1">
                       {detail.label}
                     </p>
-                    <p className="text-spidey-silk font-medium break-words">
+                    <p className="text-spidey-silk font-medium wrap-break-word">
                       {detail.value}
                     </p>
                   </div>
@@ -299,7 +299,7 @@ export default function AboutPage() {
                 <div className="relative">
                   <div className="flex items-center gap-4 mb-5">
                     <div
-                      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${addr.accent} flex items-center justify-center`}
+                      className={`w-14 h-14 rounded-2xl bg-linear-to-br ${addr.accent} flex items-center justify-center`}
                     >
                       <Icon icon={addr.icon} className="text-2xl text-white" />
                     </div>
@@ -334,7 +334,7 @@ export default function AboutPage() {
       </section>
 
       {/* ───────────────── Core Values ───────────────── */}
-      <section className="section-padding bg-black/20 backdrop-blur-sm border-y border-spidey-blue/15">
+      <section className="section-padding bg-black/20 backdrop-blur-xs border-y border-spidey-blue/15">
         <div className="section-container">
           <SectionHeading badge="Core Values">
             What <span className="spidey-text">Drives Me</span>
@@ -349,7 +349,7 @@ export default function AboutPage() {
                 delay={index * 0.1}
                 className="spidey-card rounded-2xl p-6 text-center"
               >
-                <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-gradient-to-br from-spidey-blue to-indigo-700 flex items-center justify-center">
+                <div className="w-14 h-14 mx-auto mb-4 rounded-xl bg-linear-to-br from-spidey-blue to-indigo-700 flex items-center justify-center">
                   <Icon icon={value.icon} className="text-2xl text-white" />
                 </div>
                 <h3 className="text-lg font-semibold text-spidey-silk mb-2">
@@ -378,7 +378,7 @@ export default function AboutPage() {
                 delay={index * 0.1}
                 className="spidey-card rounded-2xl overflow-hidden"
               >
-                <div className="h-32 bg-gradient-to-br from-spidey-red/30 to-spidey-blue/30 flex items-center justify-center relative">
+                <div className="h-32 bg-linear-to-br from-spidey-red/30 to-spidey-blue/30 flex items-center justify-center relative">
                   <div className="spidey-web absolute inset-0 opacity-40" aria-hidden />
                   <Icon icon={hobby.icon} className="text-6xl relative" />
                 </div>
@@ -397,7 +397,7 @@ export default function AboutPage() {
       </section>
 
       {/* ───────────────── CTA ───────────────── */}
-      <section className="section-padding relative bg-gradient-to-r from-spidey-red/20 via-black/30 to-spidey-blue/20 border-t border-spidey-red/20">
+      <section className="section-padding relative bg-linear-to-r from-spidey-red/20 via-black/30 to-spidey-blue/20 border-t border-spidey-red/20">
         <div className="spidey-web absolute inset-0 opacity-40" aria-hidden />
         <div className="section-container text-center relative">
           <Reveal inView y={40} amount={0.4} duration={0.6}>
@@ -411,12 +411,12 @@ export default function AboutPage() {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/#contact"
-                className="btn-primary !from-spidey-red !to-spidey-crimson !shadow-spidey-red/30"
+                className="btn-primary from-spidey-red! to-spidey-crimson! shadow-spidey-red/30!"
               >
                 <Icon icon="solar:chat-round-dots-bold" />
                 Start a Conversation
               </Link>
-              <Link href="/#projects" className="btn-secondary !border-spidey-blue/40">
+              <Link href="/#projects" className="btn-secondary border-spidey-blue/40!">
                 <Icon icon="solar:eye-bold" />
                 View My Work
               </Link>

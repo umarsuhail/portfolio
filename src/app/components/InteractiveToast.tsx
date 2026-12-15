@@ -126,7 +126,7 @@ export default function InteractiveToast() {
                   window.dispatchEvent(new CustomEvent("open-portfolio-chat"));
                   setShow(false);
                 }}
-                className="rounded-2xl bg-gradient-to-r from-vintage-burgundy to-vintage-burgundy/90 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-vintage-burgundy/30 transition hover:brightness-110"
+                className="rounded-2xl bg-linear-to-r from-vintage-burgundy to-vintage-burgundy/90 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-vintage-burgundy/30 transition hover:brightness-110"
               >
                 Start chat
               </button>
@@ -140,7 +140,7 @@ export default function InteractiveToast() {
             </div>
           </div>
 
-          <div className="rounded-[28px] border border-white/10 bg-gradient-to-br from-white/10 to-slate-900/70 p-5 shadow-xl shadow-slate-950/30">
+          <div className="rounded-[28px] border border-white/10 bg-linear-to-br from-white/10 to-slate-900/70 p-5 shadow-xl shadow-slate-950/30">
             <div className="flex h-full flex-col justify-between gap-4">
               <div className="space-y-3">
                 <p className="text-sm uppercase tracking-[0.3em] text-white/60">Need a quick guide?</p>

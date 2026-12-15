@@ -253,7 +253,7 @@ export default function SkillsUniverse() {
                 
                 <div className="vintage-card rounded-xl p-4 h-full flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:border-vintage-burgundy/30 relative z-10">
                   <div
-                    className={`w-14 h-14 rounded-lg bg-gradient-to-r ${
+                    className={`w-14 h-14 rounded-lg bg-linear-to-r ${
                       levelColors[skill.level]
                     } p-0.5`}
                   >
@@ -275,7 +275,7 @@ export default function SkillsUniverse() {
                     </span>
                   </div>
 
-                  <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-vintage-burgundy/0 via-vintage-burgundy/0 to-vintage-cream/0 group-hover:from-vintage-burgundy/10 group-hover:via-vintage-burgundy/5 group-hover:to-vintage-cream/10 transition-all duration-300 pointer-events-none" />
+                  <div className="absolute inset-0 rounded-xl bg-linear-to-r from-vintage-burgundy/0 via-vintage-burgundy/0 to-vintage-cream/0 group-hover:from-vintage-burgundy/10 group-hover:via-vintage-burgundy/5 group-hover:to-vintage-cream/10 transition-all duration-300 pointer-events-none" />
                 </div>
               </div>
             ))}

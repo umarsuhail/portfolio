@@ -24,12 +24,12 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Reveal inView y={30} duration={0.7} className="relative border-t border-vintage-cream/10 bg-vintage-navy/50 backdrop-blur-sm">
+    <Reveal inView y={30} duration={0.7} className="relative border-t border-vintage-cream/10 bg-vintage-navy/50 backdrop-blur-xs">
       <div className="section-container py-12">
         <div className="grid md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
             <Link href="/" className="inline-flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-vintage-burgundy to-vintage-slate rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-linear-to-br from-vintage-burgundy to-vintage-slate rounded-lg flex items-center justify-center">
                 <span className="text-vintage-cream font-bold text-lg">U</span>
               </div>
               <div>
@@ -120,7 +120,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-vintage-burgundy/50 to-transparent" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-linear-to-r from-transparent via-vintage-burgundy/50 to-transparent" />
     </Reveal>
   );
 }

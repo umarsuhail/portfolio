@@ -66,7 +66,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-vintage-navy via-vintage-slate/20 to-vintage-navy opacity-50" />
+      <div className="absolute inset-0 bg-linear-to-b from-vintage-navy via-vintage-slate/20 to-vintage-navy opacity-50" />
       <div className="section-container relative z-10">
         <Reveal inView y={30} duration={0.6} className="text-center mb-16">
           <span className="badge badge-primary mb-4">Get In Touch</span>
@@ -105,7 +105,7 @@ export default function Contact() {
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 <a
                   href="tel:+971551912074"
-                  className="group relative overflow-hidden rounded-lg border border-cyan-300/55 bg-cyan-300/[0.08] p-4 transition hover:-translate-y-0.5 hover:bg-cyan-300/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
+                  className="group relative overflow-hidden rounded-lg border border-cyan-300/55 bg-cyan-300/8 p-4 transition hover:-translate-y-0.5 hover:bg-cyan-300/[0.14] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-200"
                   style={{ boxShadow: "inset 0 0 20px rgba(34, 211, 238, 0.08), 0 0 18px rgba(34, 211, 238, 0.18)" }}
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-100/80">
@@ -117,7 +117,7 @@ export default function Contact() {
                 </a>
                 <a
                   href="tel:+971568323258"
-                  className="group relative overflow-hidden rounded-lg border border-emerald-300/55 bg-emerald-300/[0.08] p-4 transition hover:-translate-y-0.5 hover:bg-emerald-300/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200"
+                  className="group relative overflow-hidden rounded-lg border border-emerald-300/55 bg-emerald-300/8 p-4 transition hover:-translate-y-0.5 hover:bg-emerald-300/[0.14] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200"
                   style={{ boxShadow: "inset 0 0 20px rgba(52, 211, 153, 0.08), 0 0 18px rgba(52, 211, 153, 0.18)" }}
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-100/80">
@@ -129,7 +129,7 @@ export default function Contact() {
                 </a>
                 <a
                   href="tel:+919497656243"
-                  className="group relative overflow-hidden rounded-lg border border-rose-300/55 bg-rose-300/[0.08] p-4 transition hover:-translate-y-0.5 hover:bg-rose-300/[0.14] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
+                  className="group relative overflow-hidden rounded-lg border border-rose-300/55 bg-rose-300/8 p-4 transition hover:-translate-y-0.5 hover:bg-rose-300/[0.14] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-200"
                   style={{ boxShadow: "inset 0 0 20px rgba(251, 113, 133, 0.08), 0 0 18px rgba(251, 113, 133, 0.18)" }}
                 >
                   <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-rose-100/80">
@@ -149,7 +149,7 @@ export default function Contact() {
                   href={option.href}
                   target={option.external ? "_blank" : undefined}
                   rel={option.external ? "noopener noreferrer" : undefined}
-                  className="group flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/[0.04] px-3 py-2.5 transition hover:border-white/30 hover:bg-white/[0.09]"
+                  className="group flex min-w-0 items-center gap-2 rounded-md border border-white/10 bg-white/4 px-3 py-2.5 transition hover:border-white/30 hover:bg-white/9"
                 >
                   <Icon icon={option.icon} className="shrink-0 text-lg text-vintage-burgundy group-hover:text-cyan-200" />
                   <span className="min-w-0">
@@ -179,7 +179,7 @@ export default function Contact() {
                     href={info.href}
                     className="flex items-center gap-4 p-4 rounded-lg vintage-card hover:border-vintage-burgundy/30 transition-all duration-300 group"
                   >
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-r from-vintage-burgundy to-vintage-burgundy/70 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-lg bg-linear-to-r from-vintage-burgundy to-vintage-burgundy/70 flex items-center justify-center shrink-0">
                       <Icon icon={info.icon} className="text-2xl text-vintage-cream" />
                     </div>
                     <div>

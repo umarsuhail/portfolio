@@ -71,7 +71,7 @@ export default function HelpWidget() {
           className="fixed inset-0 z-60 flex items-center justify-center p-4"
         >
           <div
-            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setOpen(false)}
           />
           <div className="relative z-10 w-full max-w-2xl rounded-2xl bg-white/5 border border-white/10 p-6 text-white shadow-2xl">

@@ -25,22 +25,23 @@
     "mongodb": "^7.5.0",
     "next": "^16.1.6",
     "puppeteer-core": "^24.43.0",
-    "react": "^18",
-    "react-dom": "^18",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
     "sharp": "^0.33.5"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
-    "@types/react": "18.3.31",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^8",
     "eslint-config-next": "14.2.10",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "file-loader": "^6.2.0",
     "postcss": "^8.5.14",
     "puppeteer": "^24.43.0",
-    "tailwindcss": "^3.4.19",
+    "tailwindcss": "^4.3.5",
     "typescript": "5.9.3"
   }
 }

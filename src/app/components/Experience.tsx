@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 export default function Experience() {
   return (
     <section id="experience" className="section-padding relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-vintage-navy via-vintage-slate/30 to-vintage-navy" />
+      <div className="absolute inset-0 bg-linear-to-b from-vintage-navy via-vintage-slate/30 to-vintage-navy" />
       <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-vintage-burgundy/20 blur-3xl" />
       <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-vintage-cream/10 blur-3xl" />
       <div className="section-container relative z-10">
@@ -22,7 +22,7 @@ export default function Experience() {
         </Reveal>
 
         <div className="relative">
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-vintage-burgundy/60 via-vintage-cream/40 to-transparent" />
+          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-linear-to-b from-vintage-burgundy/60 via-vintage-cream/40 to-transparent" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
@@ -42,9 +42,9 @@ export default function Experience() {
                       index % 2 === 0 ? "md:ml-auto" : "md:mr-auto"
                     } max-w-xl`}
                   >
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 via-transparent to-transparent opacity-60 pointer-events-none" />
+                    <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-white/10 via-transparent to-transparent opacity-60 pointer-events-none" />
                     <div className={`relative flex items-center gap-4 mb-5 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
-                      <div className={`w-14 h-14 rounded-lg bg-gradient-to-r ${exp.color} flex items-center justify-center shrink-0 shadow-lg`}>
+                      <div className={`w-14 h-14 rounded-lg bg-linear-to-r ${exp.color} flex items-center justify-center shrink-0 shadow-lg`}>
                         <Icon icon={exp.icon} className="text-2xl text-vintage-cream" />
                       </div>
                       <div className={index % 2 === 0 ? "md:text-right" : ""}>
@@ -91,7 +91,7 @@ export default function Experience() {
                   </div>
                 </div>
 
-                <div className="absolute left-6 md:left-1/2 w-4 h-4 -translate-x-1/2 bg-gradient-to-r from-vintage-burgundy to-vintage-cream rounded-full border-[3px] border-vintage-navy shadow-[0_0_0_6px_rgba(12,12,22,0.4)] z-10" />
+                <div className="absolute left-6 md:left-1/2 w-4 h-4 -translate-x-1/2 bg-linear-to-r from-vintage-burgundy to-vintage-cream rounded-full border-[3px] border-vintage-navy shadow-[0_0_0_6px_rgba(12,12,22,0.4)] z-10" />
 
                 <div className="flex-1 hidden md:block" />
               </Reveal>
