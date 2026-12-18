@@ -87,7 +87,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-xs" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"
@@ -96,7 +96,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
       >
         <div
           aria-hidden
-          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-spidey-blue via-spidey-red to-spidey-blue"
+          className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-spidey-blue via-spidey-red to-spidey-blue"
         />
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
@@ -140,7 +140,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
                 autoComplete="username"
                 aria-invalid={showValidation && Boolean(identifierError)}
                 aria-describedby={showValidation && identifierError ? "login-identifier-error" : undefined}
-                className={`w-full rounded-2xl border bg-slate-950/80 py-3 pl-12 pr-10 text-sm text-vintage-cream outline-none transition focus:ring-2 focus:ring-spidey-blue/25 ${
+                className={`w-full rounded-2xl border bg-slate-950/80 py-3 pl-12 pr-10 text-sm text-vintage-cream outline-hidden transition focus:ring-2 focus:ring-spidey-blue/25 ${
                   showValidation && identifierError
                     ? "border-rose-400/70"
                     : "border-white/10 focus:border-spidey-blue/70"
@@ -173,7 +173,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
                 autoComplete="current-password"
                 aria-invalid={showValidation && Boolean(passwordError)}
                 aria-describedby={showValidation && passwordError ? "login-password-error" : undefined}
-                className={`w-full rounded-2xl border bg-slate-950/80 py-3 pl-12 pr-12 text-sm text-vintage-cream outline-none transition focus:ring-2 focus:ring-spidey-red/25 ${
+                className={`w-full rounded-2xl border bg-slate-950/80 py-3 pl-12 pr-12 text-sm text-vintage-cream outline-hidden transition focus:ring-2 focus:ring-spidey-red/25 ${
                   showValidation && passwordError
                     ? "border-rose-400/70"
                     : "border-white/10 focus:border-spidey-red/70"
@@ -185,7 +185,7 @@ export default function LoginModal({ open, onClose, onSuccess }: LoginModalProps
                 onClick={() => setShowPassword((visible) => !visible)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 title={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-vintage-cream/60 transition hover:bg-white/10 hover:text-vintage-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spidey-blue"
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-xl text-vintage-cream/60 transition hover:bg-white/10 hover:text-vintage-cream focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spidey-blue"
               >
                 <Icon icon={showPassword ? "solar:eye-closed-bold" : "solar:eye-bold"} className="h-5 w-5" />
               </button>

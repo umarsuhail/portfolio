@@ -93,7 +93,7 @@ export default function CustomCursor() {
     <div
       ref={elRef}
       style={{ opacity: visible ? 1 : 0 }}
-      className="pointer-events-none fixed left-0 top-0 z-[9999]"
+      className="pointer-events-none fixed left-0 top-0 z-9999"
     >
       {playGif ? (
         // eslint-disable-next-line @next/next/no-img-element

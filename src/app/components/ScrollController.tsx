@@ -86,13 +86,13 @@ export default function ScrollController() {
         ].join(" ")}
       >
         {/* Outer glow ring */}
-        <div className="absolute inset-0 rounded-full bg-[#E62429]/10 blur-md scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 rounded-full bg-spidey-red/10 blur-md scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* Dark backdrop */}
         <div
           className={[
-            "absolute inset-0 rounded-full bg-[#0B1026]/75 backdrop-blur-md border shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-colors",
-            "border-white/10 group-hover:border-[#E62429]/70",
+            "absolute inset-0 rounded-full bg-spidey-navy/75 backdrop-blur-md border shadow-[0_8px_32px_rgba(0,0,0,0.6)] transition-colors",
+            "border-white/10 group-hover:border-spidey-red/70",
           ].join(" ")}
         />
 
@@ -132,7 +132,7 @@ export default function ScrollController() {
           <Icon
             icon="game-icons:spider-alt"
             className={[
-              "text-[#F4E9E8] drop-shadow-[0_0_8px_rgba(230,36,41,0.6)] transition-transform duration-200",
+              "text-spidey-silk drop-shadow-[0_0_8px_rgba(230,36,41,0.6)] transition-transform duration-200",
                 "group-hover:scale-110",
               isMobile ? "text-[26px]" : "text-[38px]",
             ].join(" ")}
@@ -150,7 +150,7 @@ export default function ScrollController() {
           {atTop ? (
             <svg
               width={isMobile ? "11" : "10"} height={isMobile ? "11" : "10"} viewBox="0 0 10 10"
-              className="text-[#E62429] fill-current opacity-90"
+              className="text-spidey-red fill-current opacity-90"
               aria-hidden="true"
             >
               <path d="M5 1 L9 7 L1 7 Z" />
@@ -170,14 +170,14 @@ export default function ScrollController() {
 
       {/* First-time scroll hint (mobile) */}
       {isMobile && visible && showHint && !atTop && (
-        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#030014]/80 px-2 py-1 text-[10px] font-medium tracking-wide text-white/65 backdrop-blur-sm">
+        <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-[#030014]/80 px-2 py-1 text-[10px] font-medium tracking-wide text-white/65 backdrop-blur-xs">
           Tap to scroll
         </span>
       )}
 
       {/* Back-to-top hint when the page is fully scrolled */}
       {visible && atTop && (
-        <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap rounded-full border border-[#E62429]/40 bg-[#0B1026]/85 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#F4A0A2] backdrop-blur-sm animate-pulse">
+        <span className="pointer-events-none absolute left-1/2 bottom-full mb-2 -translate-x-1/2 flex items-center gap-1 whitespace-nowrap rounded-full border border-spidey-red/40 bg-spidey-navy/85 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#F4A0A2] backdrop-blur-xs animate-pulse">
           <svg width="9" height="9" viewBox="0 0 10 10" className="fill-current" aria-hidden="true">
             <path d="M5 1 L9 7 L1 7 Z" />
           </svg>

@@ -1,17 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Quicksand } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
-import Nav from "./components/Nav";
-import DeferredClientFeatures from "./components/DeferredClientFeatures";
+import ChatLoader from "./components/ChatLoader";
 import HelpWidget from "./components/HelpWidget";
 
 const BASE_URL = "https://www.umar.website";
 
-const quicksand = Quicksand({
-  subsets: ["latin"],
+// Self-hosted, so builds don't depend on Google Fonts
+const quicksand = localFont({
+  src: "./fonts/quicksand-latin-wght-normal.woff2",
+  weight: "300 700",
   display: "swap",
   variable: "--font-quicksand",
+});
+const geist = localFont({
+  src: "./fonts/geist-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-geist",
+});
+const geistMono = localFont({
+  src: "./fonts/geist-mono-latin-wght-normal.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-geist-mono",
 });
 
 export const viewport: Viewport = {
@@ -263,11 +276,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${quicksand.variable} font-sans antialiased bg-[#030014] text-white min-h-screen`}
+        className={`${quicksand.variable} ${geist.variable} ${geistMono.variable} font-sans antialiased bg-[#030014] text-white min-h-screen`}
       >
-        <Nav />
         {children}
-        <DeferredClientFeatures />
+        <ChatLoader />
         <HelpWidget />
       </body>
     </html>

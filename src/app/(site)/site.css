@@ -1,0 +1,37 @@
+/*
+ * The portfolio pages run on native-kit. Its theme lives on the .nk-root element
+ * (kit.scoped.css), and its Tailwind utilities are scoped to it, so the resume
+ * builder keeps its own look.
+ */
+@import "tailwindcss/theme.css" theme(reference);
+@import "../../components/ui/kit.scoped.css";
+
+@scope (.nk-root) {
+  @tailwind utilities source(none);
+}
+@source "./";
+@source "../../components/ui";
+@source "../not-found.tsx";
+
+.nk-root {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+.nk-root code,
+.nk-root kbd,
+.nk-root .font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.nk-root :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.nk-root ::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+}
+html:has(.nk-root) {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: #0b0816;
+}

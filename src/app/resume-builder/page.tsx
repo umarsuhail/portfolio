@@ -2143,7 +2143,7 @@ function RichEditor({
         onMouseUp={refreshToolbar}
         onKeyUp={refreshToolbar}
         onBlur={() => setTimeout(() => setToolbar((t) => ({ ...t, visible: false })), 150)}
-        className={`w-full rounded-md border border-vintage-cream/10 bg-vintage-slate/30 px-3 py-2 text-sm leading-6 text-vintage-cream outline-none focus:border-vintage-cream/30 focus:ring-1 focus:ring-vintage-cream/20 empty:before:text-vintage-cream/30 empty:before:content-[attr(data-placeholder)] sm:text-xs sm:leading-normal ${className ?? ""}`}
+        className={`w-full rounded-md border border-vintage-cream/10 bg-vintage-slate/30 px-3 py-2 text-sm leading-6 text-vintage-cream outline-hidden focus:border-vintage-cream/30 focus:ring-1 focus:ring-vintage-cream/20 empty:before:text-vintage-cream/30 empty:before:content-[attr(data-placeholder)] sm:text-xs sm:leading-normal ${className ?? ""}`}
         style={{ minHeight, resize: "vertical", overflow: "auto" }}
         data-placeholder={placeholder}
       />
@@ -2190,7 +2190,7 @@ function useTopPagePush(
 
 function ResumePhotoBlock({
   src,
-  className = "h-[30mm] w-[26mm] shrink-0 rounded-sm border border-slate-200 object-cover object-top shadow-sm",
+  className = "h-[30mm] w-[26mm] shrink-0 rounded-sm border border-slate-200 object-cover object-top shadow-xs",
 }: { src: string; className?: string }) {
   return (
     <Image
@@ -2291,7 +2291,7 @@ function ClassicPreview({ resume }: { resume: ResumeData }) {
             width={174}
             height={197}
             unoptimized
-            className="h-[57mm] w-[46mm] rounded-sm border border-slate-200 object-cover object-top shadow-sm"
+            className="h-[57mm] w-[46mm] rounded-sm border border-slate-200 object-cover object-top shadow-xs"
           />
         </div>
       ),
@@ -2316,7 +2316,7 @@ function ClassicPreview({ resume }: { resume: ResumeData }) {
             {vc.map((f) => (
               <p
                 key={f.id}
-                className="break-all leading-[2] text-slate-700"
+                className="break-all leading-loose text-slate-700"
                 style={{ fontSize: 'var(--fs-label)' }}
               >
                 {f.value}
@@ -2392,7 +2392,7 @@ function ClassicPreview({ resume }: { resume: ResumeData }) {
             {vp.map((f) => (
               <p
                 key={f.id}
-                className="leading-[2] text-slate-700"
+                className="leading-loose text-slate-700"
                 style={{ fontSize: 'var(--fs-label)' }}
               >
                 {f.label && (
@@ -2433,7 +2433,7 @@ function ClassicPreview({ resume }: { resume: ResumeData }) {
         12 + estimateWrappedLines(resume.aboutText, 82) * 6 + 6,
       content: (
         <ResumeSection title={resume.aboutTitle || "Profile Summary"}>
-          <p className="text-justify leading-[2] text-slate-700 [&_b]:font-bold [&_i]:italic [&_u]:underline" style={{ fontSize: 'var(--fs-body)' }} dangerouslySetInnerHTML={{ __html: resume.aboutText || "Write a short summary here." }} />
+          <p className="text-justify leading-loose text-slate-700 [&_b]:font-bold [&_i]:italic [&_u]:underline" style={{ fontSize: 'var(--fs-body)' }} dangerouslySetInnerHTML={{ __html: resume.aboutText || "Write a short summary here." }} />
         </ResumeSection>
       ),
     });
@@ -2669,7 +2669,7 @@ function ProfessionalPreview({ resume }: { resume: ResumeData }) {
               width={110}
               height={120}
               unoptimized
-              className="h-[30mm] w-[26mm] shrink-0 rounded-sm border border-slate-200 object-cover object-top shadow-sm"
+              className="h-[30mm] w-[26mm] shrink-0 rounded-sm border border-slate-200 object-cover object-top shadow-xs"
             />
           </div>
         ) : (
@@ -2876,7 +2876,7 @@ function ModernPreview({ resume }: { resume: ResumeData }) {
         className="space-y-[3.5mm]"
         style={{ breakInside: "avoid-page", pageBreakInside: "avoid" }}
       >
-        <h2 className="border-b-[2px] border-b-[#161e2e] border-l-[3px] border-l-[#161e2e] pb-[1.5mm] pl-[2mm] font-black uppercase tracking-[0.14em] text-[#161e2e]" style={{ fontSize: 'var(--fs-heading)' }}>
+        <h2 className="border-b-2 border-b-[#161e2e] border-l-[3px] border-l-[#161e2e] pb-[1.5mm] pl-[2mm] font-black uppercase tracking-[0.14em] text-[#161e2e]" style={{ fontSize: 'var(--fs-heading)' }}>
           {title}
         </h2>
         {children}
@@ -3091,7 +3091,7 @@ function ExecutivePreview({ resume }: { resume: ResumeData }) {
             {showPhoto && vc.length > 0 && (
               <div className="mt-[3mm] space-y-[1.5mm]">
                 {vc.map((f) => (
-                  <p key={f.id} className="text-slate-600 leading-[1.5]" style={{ fontSize: "var(--fs-label)" }}>
+                  <p key={f.id} className="text-slate-600 leading-normal" style={{ fontSize: "var(--fs-label)" }}>
                     {f.value}
                   </p>
                 ))}
@@ -3104,7 +3104,7 @@ function ExecutivePreview({ resume }: { resume: ResumeData }) {
             vc.length > 0 && (
               <div className="text-right space-y-[1.5mm] shrink-0">
                 {vc.map((f) => (
-                  <p key={f.id} className="text-slate-600 leading-[1.5]" style={{ fontSize: "var(--fs-label)" }}>
+                  <p key={f.id} className="text-slate-600 leading-normal" style={{ fontSize: "var(--fs-label)" }}>
                     {f.value}
                   </p>
                 ))}
@@ -3222,7 +3222,7 @@ function ExecutivePreview({ resume }: { resume: ResumeData }) {
             <ExSection title="Certifications">
               <div className="space-y-[1.5mm]">
                 {splitLines(resume.certificationsText).map((item) => (
-                  <p key={item} className="text-slate-700 leading-[1.5]" style={{ fontSize: "var(--fs-label)" }}>{item}</p>
+                  <p key={item} className="text-slate-700 leading-normal" style={{ fontSize: "var(--fs-label)" }}>{item}</p>
                 ))}
               </div>
             </ExSection>
@@ -3240,7 +3240,7 @@ function ExecutivePreview({ resume }: { resume: ResumeData }) {
             <ExSection title="Personal Details">
               <div className="space-y-[2mm]">
                 {vp.map((f) => (
-                  <p key={f.id} className="text-slate-700 leading-[1.5]" style={{ fontSize: "var(--fs-label)" }}>
+                  <p key={f.id} className="text-slate-700 leading-normal" style={{ fontSize: "var(--fs-label)" }}>
                     {f.label && <span className="font-bold text-slate-800">{f.label}: </span>}{f.value}
                   </p>
                 ))}
@@ -3289,7 +3289,7 @@ function CompactPreview({ resume }: { resume: ResumeData }) {
         {showPhoto ? (
           <div className="flex items-center gap-[6mm]">
             <div className="flex-1 text-left min-w-0">
-              <h1 className="font-black uppercase tracking-[0.1em] text-slate-900 leading-none" style={{ fontSize: "var(--fs-name)" }}>
+              <h1 className="font-black uppercase tracking-widest text-slate-900 leading-none" style={{ fontSize: "var(--fs-name)" }}>
                 {resume.name || "Your Name"}
               </h1>
               {resume.title && (
@@ -3307,7 +3307,7 @@ function CompactPreview({ resume }: { resume: ResumeData }) {
           </div>
         ) : (
           <div className="text-center">
-            <h1 className="font-black uppercase tracking-[0.1em] text-slate-900 leading-none" style={{ fontSize: "var(--fs-name)" }}>
+            <h1 className="font-black uppercase tracking-widest text-slate-900 leading-none" style={{ fontSize: "var(--fs-name)" }}>
               {resume.name || "Your Name"}
             </h1>
             {resume.title && (
@@ -3638,7 +3638,7 @@ function AccentLinePreview({ resume }: { resume: ResumeData }) {
             <ALSection title="Certifications">
               <div className="space-y-[1.5mm]">
                 {splitLines(resume.certificationsText).map((item) => (
-                  <p key={item} className="leading-[1.5] text-slate-700" style={{ fontSize: "var(--fs-label)" }}>{item}</p>
+                  <p key={item} className="leading-normal text-slate-700" style={{ fontSize: "var(--fs-label)" }}>{item}</p>
                 ))}
               </div>
             </ALSection>
@@ -3656,7 +3656,7 @@ function AccentLinePreview({ resume }: { resume: ResumeData }) {
             <ALSection title="Personal Details">
               <div className="space-y-[2mm]">
                 {vp.map((f) => (
-                  <p key={f.id} className="text-slate-700 leading-[1.5]" style={{ fontSize: "var(--fs-label)" }}>
+                  <p key={f.id} className="text-slate-700 leading-normal" style={{ fontSize: "var(--fs-label)" }}>
                     {f.label && <span className="font-bold text-slate-800">{f.label}: </span>}{f.value}
                   </p>
                 ))}
@@ -3691,7 +3691,7 @@ function ToggleField({
         className={`relative h-5 w-9 rounded-full transition-colors ${checked && !disabled ? "bg-vintage-burgundy" : "bg-vintage-cream/20"} ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
       >
         <div
-          className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${checked ? "translate-x-4" : "translate-x-0.5"}`}
+          className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${checked ? "translate-x-4" : "translate-x-0.5"}`}
         />
       </div>
       {label}
@@ -5139,7 +5139,7 @@ export default function ResumeBuilderPage() {
       </div>
 
       {/* ── PDF Viewer Modal ─────────────────────────────────────────────── */}
-      <nav className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-[9997] grid grid-cols-4 gap-1 rounded-2xl border border-vintage-cream/15 bg-vintage-navy/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl xl:hidden">
+      <nav className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.75rem)] z-9997 grid grid-cols-4 gap-1 rounded-2xl border border-vintage-cream/15 bg-vintage-navy/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl xl:hidden">
         <button
           type="button"
           onClick={() => showMobileView("editor")}
@@ -5186,15 +5186,15 @@ export default function ResumeBuilderPage() {
 
       {pdfViewerUrl && (
         <div
-          className="fixed inset-0 z-[9999] flex items-stretch justify-center bg-black/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          className="fixed inset-0 z-9999 flex items-stretch justify-center bg-black/80 p-0 backdrop-blur-xs sm:items-center sm:p-4"
           onClick={(e) => e.target === e.currentTarget && closePdfViewer()}
         >
           <div
-            className="relative flex h-[100dvh] w-full flex-col overflow-hidden border border-vintage-cream/15 bg-[#0d1117] shadow-[0_40px_100px_rgba(0,0,0,0.7)] sm:h-[calc(100vh-2rem)] sm:max-w-4xl sm:rounded-2xl"
+            className="relative flex h-dvh w-full flex-col overflow-hidden border border-vintage-cream/15 bg-[#0d1117] shadow-[0_40px_100px_rgba(0,0,0,0.7)] sm:h-[calc(100vh-2rem)] sm:max-w-4xl sm:rounded-2xl"
           >
             <button
               onClick={closePdfViewer}
-              className="absolute right-3 top-[calc(env(safe-area-inset-top)+0.75rem)] z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-vintage-cream/20 bg-[#0d1117]/90 text-vintage-cream/80 backdrop-blur transition-colors hover:border-vintage-cream/40 hover:text-vintage-cream sm:hidden"
+              className="absolute right-3 top-[calc(env(safe-area-inset-top)+0.75rem)] z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-vintage-cream/20 bg-[#0d1117]/90 text-vintage-cream/80 backdrop-blur-sm transition-colors hover:border-vintage-cream/40 hover:text-vintage-cream sm:hidden"
               aria-label="Close viewer"
             >
               <Icon icon="solar:close-linear" className="text-lg" />
@@ -5251,7 +5251,7 @@ export default function ResumeBuilderPage() {
       {/* ── Floating Style & Typography Panel ────────────────────────── */}
       {typoOpen && (
         <div
-          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] z-[9998] max-h-[72dvh] overflow-hidden rounded-2xl border border-vintage-cream/15 bg-vintage-navy/95 shadow-2xl shadow-black/50 backdrop-blur-xl md:inset-auto md:w-80"
+          className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] z-9998 max-h-[72dvh] overflow-hidden rounded-2xl border border-vintage-cream/15 bg-vintage-navy/95 shadow-2xl shadow-black/50 backdrop-blur-xl md:inset-auto md:w-80"
           style={isMobileSheet ? undefined : { left: typoPos.x, top: typoPos.y }}
         >
           {/* Drag handle */}
@@ -5315,7 +5315,7 @@ export default function ResumeBuilderPage() {
                     onClick={() => upd("fontFamily", f.id)}
                     className={`flex items-center justify-between rounded-xl border px-4 py-2.5 text-left transition-all ${
                       resume.fontFamily === f.id
-                        ? "border-vintage-burgundy bg-vintage-burgundy/15 shadow-sm shadow-vintage-burgundy/20"
+                        ? "border-vintage-burgundy bg-vintage-burgundy/15 shadow-xs shadow-vintage-burgundy/20"
                         : "border-vintage-cream/10 hover:border-vintage-cream/25"
                     }`}
                   >
@@ -5339,7 +5339,7 @@ export default function ResumeBuilderPage() {
                       disabled={resume.fontSizes.overall <= -5}
                       className="flex h-8 w-8 items-center justify-center rounded-lg border border-vintage-cream/20 text-vintage-cream/70 hover:bg-vintage-cream/10 disabled:opacity-30"
                     >−</button>
-                    <span className="min-w-[2.25rem] text-center text-sm text-vintage-cream/70">
+                    <span className="min-w-9 text-center text-sm text-vintage-cream/70">
                       {resume.fontSizes.overall > 0 ? `+${resume.fontSizes.overall}` : resume.fontSizes.overall}
                     </span>
                     <button
@@ -5375,7 +5375,7 @@ export default function ResumeBuilderPage() {
                           disabled={resume.fontSizes[key] <= -5}
                           className="flex h-6 w-6 items-center justify-center rounded border border-vintage-cream/20 text-xs text-vintage-cream/70 hover:bg-vintage-cream/10 disabled:opacity-30"
                         >−</button>
-                        <span className="min-w-[1.75rem] text-center text-[11px] text-vintage-cream/60">
+                        <span className="min-w-7 text-center text-[11px] text-vintage-cream/60">
                           {resume.fontSizes[key] > 0 ? `+${resume.fontSizes[key]}` : resume.fontSizes[key]}
                         </span>
                         <button
@@ -5399,7 +5399,7 @@ export default function ResumeBuilderPage() {
                     onClick={() => upd("template", t.id)}
                     className={`relative rounded-xl border p-4 text-left transition-all ${
                       resume.template === t.id
-                        ? "border-vintage-burgundy bg-vintage-burgundy/15 shadow-sm shadow-vintage-burgundy/20"
+                        ? "border-vintage-burgundy bg-vintage-burgundy/15 shadow-xs shadow-vintage-burgundy/20"
                         : "border-vintage-cream/10 hover:border-vintage-cream/25"
                     }`}
                   >

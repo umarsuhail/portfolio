@@ -151,8 +151,8 @@ export default function Nav() {
                 </>
               ) : (
                 <>
-                  <div className="absolute inset-0 bg-gradient-to-r from-vintage-burgundy to-vintage-slate rounded-lg blur-md opacity-50 group-hover:opacity-75 transition-opacity" />
-                  <div className="relative w-10 h-10 bg-gradient-to-br from-vintage-burgundy to-vintage-slate rounded-lg flex items-center justify-center">
+                  <div className="absolute inset-0 bg-linear-to-r from-vintage-burgundy to-vintage-slate rounded-lg blur-md opacity-50 group-hover:opacity-75 transition-opacity" />
+                  <div className="relative w-10 h-10 bg-linear-to-br from-vintage-burgundy to-vintage-slate rounded-lg flex items-center justify-center">
                     <span className="text-vintage-cream font-bold text-lg">U</span>
                   </div>
                 </>
@@ -290,15 +290,15 @@ export default function Nav() {
           >
             <div className="relative w-6 h-5 flex flex-col justify-between">
               <span
-                className={`block h-0.5 rounded-full origin-center transition-transform duration-200 ${isLight ? "bg-[#F4E9E8]" : "bg-vintage-cream"}`}
+                className={`block h-0.5 rounded-full origin-center transition-transform duration-200 ${isLight ? "bg-spidey-silk" : "bg-vintage-cream"}`}
                 style={{ transform: isOpen ? "translateY(8px) rotate(45deg)" : "none" }}
               />
               <span
-                className={`block h-0.5 rounded-full transition-all duration-200 ${isLight ? "bg-[#F4E9E8]" : "bg-vintage-cream"}`}
+                className={`block h-0.5 rounded-full transition-all duration-200 ${isLight ? "bg-spidey-silk" : "bg-vintage-cream"}`}
                 style={{ opacity: isOpen ? 0 : 1, transform: isOpen ? "scaleX(0)" : "scaleX(1)" }}
               />
               <span
-                className={`block h-0.5 rounded-full origin-center transition-transform duration-200 ${isLight ? "bg-[#F4E9E8]" : "bg-vintage-cream"}`}
+                className={`block h-0.5 rounded-full origin-center transition-transform duration-200 ${isLight ? "bg-spidey-silk" : "bg-vintage-cream"}`}
                 style={{ transform: isOpen ? "translateY(-8px) rotate(-45deg)" : "none" }}
               />
             </div>

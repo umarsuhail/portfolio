@@ -212,7 +212,7 @@ export default function ChatBot() {
         onClick={openChatBox}
         aria-label={isChatOpened ? "Close chat" : "Open chat"}
         aria-expanded={isChatOpened}
-        className={`fixed z-50 bottom-6 right-6 w-14 h-14 rounded-2xl bg-gradient-to-r from-vintage-burgundy to-vintage-burgundy/80 flex items-center justify-center shadow-lg shadow-vintage-burgundy/25 transition-all duration-300 ${
+        className={`fixed z-50 bottom-6 right-6 w-14 h-14 rounded-2xl bg-linear-to-r from-vintage-burgundy to-vintage-burgundy/80 flex items-center justify-center shadow-lg shadow-vintage-burgundy/25 transition-all duration-300 ${
           isChatOpened ? "shadow-xl shadow-vintage-burgundy/40" : "hover:scale-110 active:scale-90"
         }`}
       >
@@ -238,7 +238,7 @@ export default function ChatBot() {
               : "chat-panel-exit pointer-events-none"
           }`}
         >
-          <div className="relative overflow-hidden border-b border-white/10 bg-gradient-to-r from-vintage-burgundy via-vintage-burgundy to-vintage-slate p-4 sm:p-5">
+          <div className="relative overflow-hidden border-b border-white/10 bg-linear-to-r from-vintage-burgundy via-vintage-burgundy to-vintage-slate p-4 sm:p-5">
             <div className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-vintage-cream/15 blur-2xl" />
             <div className="relative flex items-center gap-3">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-vintage-cream/20 bg-vintage-cream/15 shadow-lg shadow-black/20">
@@ -258,7 +258,7 @@ export default function ChatBot() {
                   rel="noopener noreferrer"
                   aria-label="Contact on WhatsApp"
                   title="Contact on WhatsApp"
-                  className="flex h-9 w-9 items-center justify-center rounded-md bg-white/10 text-white/90 transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-md bg-white/10 text-white/90 transition hover:bg-white/20 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Icon icon="mdi:whatsapp" className="text-lg text-emerald-300" />
                 </a>
@@ -275,7 +275,7 @@ export default function ChatBot() {
                   onClick={closeChatBox}
                   aria-label="Minimize chat"
                   title="Minimize chat"
-                  className="flex h-9 w-9 items-center justify-center rounded-md bg-vintage-cream/10 text-vintage-cream transition hover:bg-vintage-cream/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-md bg-vintage-cream/10 text-vintage-cream transition hover:bg-vintage-cream/20 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Icon icon="solar:minimize-bold" />
                 </button>
@@ -293,13 +293,13 @@ export default function ChatBot() {
                 className={`flex ${msg.type === "send" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-xl p-3.5 text-sm leading-6 shadow-sm sm:max-w-[78%] ${
+                  className={`max-w-[85%] rounded-xl p-3.5 text-sm leading-6 shadow-xs sm:max-w-[78%] ${
                     msg.type === "send"
-                      ? "bg-gradient-to-r from-vintage-burgundy to-vintage-burgundy/80 text-vintage-cream rounded-br-md"
+                      ? "bg-linear-to-r from-vintage-burgundy to-vintage-burgundy/80 text-vintage-cream rounded-br-md"
                       : "bg-vintage-slate/50 text-vintage-cream/90 rounded-bl-md"
                   }`}
                 >
-                  <p className="break-words">{msg.message}</p>
+                  <p className="wrap-break-word">{msg.message}</p>
                   <p className={`text-[10px] mt-1 ${msg.type === "send" ? "text-vintage-cream/50" : "text-vintage-cream/30"}`}>
                     {msg.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </p>
@@ -309,7 +309,7 @@ export default function ChatBot() {
 
             {isTyping && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-3 rounded-xl rounded-bl-md border border-vintage-cream/10 bg-vintage-slate/50 px-3.5 py-3 shadow-sm">
+                <div className="flex items-center gap-3 rounded-xl rounded-bl-md border border-vintage-cream/10 bg-vintage-slate/50 px-3.5 py-3 shadow-xs">
                   <span className="chat-loader-orbit flex h-7 w-7 items-center justify-center rounded-full border border-vintage-cream/15 bg-vintage-navy/70">
                     <Icon icon="solar:stars-line-duotone" className="text-base text-vintage-cream" />
                   </span>
@@ -354,12 +354,12 @@ export default function ChatBot() {
                 placeholder="Type your message..."
                 aria-describedby="chat-input-desc"
                 disabled={loading}
-                className="flex-1 bg-transparent px-3 py-2.5 text-sm text-vintage-cream placeholder:text-vintage-cream/40 focus:outline-none disabled:opacity-50"
+                className="flex-1 bg-transparent px-3 py-2.5 text-sm text-vintage-cream placeholder:text-vintage-cream/40 focus:outline-hidden disabled:opacity-50"
               />
               <button
                 type="submit"
                 disabled={loading || !inputValue.trim()}
-                className="flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-md bg-gradient-to-r from-vintage-burgundy to-vintage-burgundy/80 px-3 text-sm font-semibold text-vintage-cream transition hover:shadow-lg hover:shadow-vintage-burgundy/25 disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-md bg-linear-to-r from-vintage-burgundy to-vintage-burgundy/80 px-3 text-sm font-semibold text-vintage-cream transition hover:shadow-lg hover:shadow-vintage-burgundy/25 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? (
                   <>
